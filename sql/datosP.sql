@@ -74,16 +74,28 @@ VALUES
 ((SELECT id FROM productos WHERE codigo = 'ALX-008'), 'M', 'Gris', 8),
 ((SELECT id FROM productos WHERE codigo = 'ALX-008'), 'L', 'Negro', 5);
 
-SELECT
-    p.codigo,
-    p.nombre AS producto,
-    c.nombre AS categoria,
-    p.genero,
-    p.precio
-FROM productos p
-INNER JOIN categorias c
-    ON p.categoria_id = c.id
-ORDER BY p.id;
+-- Sp para obtener productos
+DELIMITER //
+
+CREATE PROCEDURE sp_obtener_productos()
+BEGIN
+    SELECT
+        p.id,
+        p.codigo,
+        p.nombre AS producto,
+        c.nombre AS categoria,
+        p.genero,
+        p.precio,
+        p.imagen_url
+    FROM productos p
+    INNER JOIN categorias c
+        ON p.categoria_id = c.id
+    ORDER BY p.id;
+END //
+
+DELIMITER ;
+
+CALL sp_obtener_productos();
 
 -- 
 
@@ -97,3 +109,5 @@ INNER JOIN productos p
     ON v.producto_id = p.id
 ORDER BY p.id, v.id;
 
+SELECT COUNT(*) AS total_productos
+FROM productos;
