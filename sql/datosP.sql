@@ -83,6 +83,7 @@ BEGIN
         p.id,
         p.codigo,
         p.nombre AS producto,
+		p.descripcion,
         c.nombre AS categoria,
         p.genero,
         p.precio,
@@ -94,6 +95,7 @@ BEGIN
 END //
 
 DELIMITER ;
+
 
 CALL sp_obtener_productos();
 
@@ -111,3 +113,4 @@ ORDER BY p.id, v.id;
 
 SELECT COUNT(*) AS total_productos
 FROM productos;
+

@@ -3,11 +3,154 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ALXS.G | Tienda Online</title>
+
+    <title>ALXS.G | Urban Clothing</title>
+
+    <link rel="stylesheet" href="/css/estilos.css" />
   </head>
   <body>
-    <h1>ALXS.G</h1>
-    <h2>Tienda de ropa urbana</h2>
-    <p>Moda moderna para dama y caballero.</p>
+    <!-- Navegación principal -->
+    <header class="encabezado">
+      <a href="#inicio" class="logo">ALXS.G</a>
+
+      <nav class="navegacion">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo" data-genero="Dama">Dama</a>
+        <a href="#catalogo" data-genero="Caballero">Caballero</a>
+        <a href="#catalogo" data-genero="Todos">Catálogo</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="carrito-indicador">
+        Carrito <span id="cantidad-carrito">0</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- Fotografía principal -->
+      <section class="portada" id="inicio">
+        <div class="portada-contenido">
+          <p class="etiqueta">STREETWEAR / ALXS.G</p>
+
+          <h1>VISTE TU<br />ESENCIA.</h1>
+
+          <p>
+            Descubre una nueva forma de expresar tu estilo con nuestra ropa
+            urbana.
+          </p>
+
+          <a href="#catalogo" class="boton-principal" data-genero="Todos">
+            Explorar colección
+          </a>
+        </div>
+      </section>
+
+      <!-- Colecciones -->
+      <section class="seccion" id="colecciones">
+        <div class="titulo-seccion">
+          <p class="etiqueta">DESCUBRE TU ESTILO</p>
+          <h2>Nuestras colecciones</h2>
+        </div>
+
+        <div class="colecciones">
+          <a href="#catalogo" class="coleccion" data-genero="Dama">
+            <img src="/img/dama.jpg" alt="Colección de ropa urbana para dama" />
+
+            <div class="coleccion-texto">
+              <h3>DAMA</h3>
+              <span>Explorar colección</span>
+            </div>
+          </a>
+
+          <a href="#catalogo" class="coleccion" data-genero="Caballero">
+            <img
+              src="/img/caballero.jpg"
+              alt="Colección de ropa urbana para caballero"
+            />
+
+            <div class="coleccion-texto">
+              <h3>CABALLERO</h3>
+              <span>Explorar colección</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Catálogo conectado a la API -->
+      <section class="seccion" id="catalogo">
+        <div class="titulo-seccion">
+          <p class="etiqueta">ALXS.G COLLECTION</p>
+          <h2 id="titulo-catalogo">Explora nuestros productos</h2>
+        </div>
+
+        <div id="lista-productos" class="grid-productos">
+          <p>Próximamente mostraremos nuestros productos.</p>
+        </div>
+      </section>
+
+      <!-- Información de la marca -->
+      <section class="nosotros" id="nosotros">
+        <p class="etiqueta">NUESTRA IDENTIDAD</p>
+
+        <h2>Más que ropa, una forma de expresión.</h2>
+
+        <p>
+          ALXS.G es una propuesta de moda urbana que combina estilo, comodidad y
+          personalidad. Creemos que cada prenda puede representar una forma
+          única de vestir.
+        </p>
+      </section>
+
+      <!-- Contacto -->
+      <section class="seccion contacto" id="contacto">
+        <p class="etiqueta">HABLEMOS</p>
+
+        <h2>Contacto y ubicación</h2>
+
+        <p>
+          Próximamente encontrarás nuestros medios de contacto y nuestra
+          ubicación de demostración.
+        </p>
+      </section>
+    </main>
+
+    <!-- Ventana emergente para mostrar los productos -->
+    <dialog id="modal-producto" class="modal-producto">
+      <button
+        type="button"
+        id="cerrar-modal"
+        class="cerrar-modal"
+        aria-label="Cerrar detalles"
+      >
+        &times;
+      </button>
+
+      <div class="modal-contenido">
+        <div id="modal-imagen" class="modal-imagen"></div>
+
+        <div class="modal-informacion">
+          <p id="modal-categoria" class="etiqueta"></p>
+
+          <h2 id="modal-nombre"></h2>
+
+          <p id="modal-descripcion"></p>
+
+          <p id="modal-precio" class="precio-modal"></p>
+
+          <p class="aviso-modal">
+            Próximamente: selección de tallas, colores y carrito de compras.
+          </p>
+        </div>
+      </div>
+    </dialog>
+    ''
+
+    <footer class="pie-pagina">
+      <p>ALXS.G — Urban Clothing</p>
+      <p>Proyecto de portafolio web</p>
+    </footer>
+
+    <script src="/js/app.js"></script>
   </body>
 </html>
